@@ -1,0 +1,18 @@
+name: Check Python Version
+
+on: [push] # Trigger the workflow on every push to any branch.
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # Specify the operating system for the job.
+    steps:
+    - uses: actions/checkout@v4 # Action to checkout the repository code.
+
+    - name: Set up Python # Step to set up Python using the actions/setup-python action.
+      uses: actions/setup-python@v5 # Recommended to use the latest stable version of the action.
+      with:
+        python-version: '3.x' # You can specify a precise version (e.g., '3.10') or a range (e.g., '3.x' for the latest minor version of Python 3).
+
+    - name: Display Python version # Step to display the Python version that has been set up.
+      run: python -c "import sys; print(sys.version)" # Command to print the Python version to the console.
+
